@@ -1,0 +1,10 @@
+setup_commands:
+  - "pip install -r requirements.txt"
+  - "python src/download_model.py"
+run_commands:
+  - "python src/download.py"
+  - "python src/main.py --videos data/videos --output results/predictions.jsonl"
+  - "python src/evaluate.py --predictions results/predictions.jsonl"
+test_commands:
+  - "python -m unittest discover -s tests -v"
+notes: "Requires network access to PyPI and Hugging Face and approximately 11.2 GB of free disk space. The commands run all 90 videos in the required sample. For a quick local smoke test, use python src/download.py --limit 3."
